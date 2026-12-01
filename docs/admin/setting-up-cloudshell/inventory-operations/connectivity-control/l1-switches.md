@@ -50,6 +50,18 @@ To support physical endpoints, make sure your physical switches and routers use 
 4. In command-line, navigate to the extracted folder and run the `install_driver.bat` file.
     
     When the process completes, return to the Drivers folder and make sure you see an `.exe` file for the shell.
+
+    :::note Python version
+    `install_driver.bat` builds the shell's Python environment from the Python bundled with CloudShell in the `Server\python` folder. Python 2 shells use `Server\python\2` (Python 2.7.18). Python 3 shells use `Server\python\3`, which is Python 3.9.9 (32-bit) in CloudShell 2026.1 and Python 3.13.15 (64-bit) in CloudShell 2026.2 and later. A Python 3 shell installs only if its offline packages match that Python, so check the shell's README for the supported CloudShell versions.
+
+    L1 shells available for Python 3:
+
+    | Shell | Version | CloudShell versions |
+    | --- | --- | --- |
+    | [MRV MCC](https://github.com/QualiSystems/cloudshell-L1-mrv) | 3.0.2 | 2026.1 and later |
+    | [Arista EOS](https://github.com/QualiSystems/cloudshell-l1-arista-eos) | 1.0.1 | 2022.1 to 2026.1 (Python 3.9 only) |
+    | [NetScout TestStream](https://github.com/QualiSystems/cloudshell-L1-netscout-teststream) | 6.0.0 | 2022.1 to 2026.1 (Python 3.9 only) |
+    :::
     
 5. Make sure the L1 shell's `.exe` file is unblocked.
     

@@ -278,6 +278,8 @@ Look here for the L1 shell execution logs on the Quali Server machine:
 
 `~QualiSystems\CloudShell\Server\Logs\<L1 shell name>`.
 
+Python 3 L1 shells write the device session log (`<L1 shell name>_commands--<timestamp>.log`) one level deeper, in a subfolder named after the shell's folder in `Server\Drivers`. For example, the MRV MCC shell logs to `Server\Logs\mrv\cloudshell-L1-mrv`. The XML log of the requests from CloudShell stays in `Server\Logs\<L1 shell name>`.
+
 ## New Job Scheduling Logs
 
 CloudShells logs events related to the New Job Scheduling's Kubernetes services. For details, see [New Job Scheduling Service Logs](../../jss/new-jss-logs.md).
