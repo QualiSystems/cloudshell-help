@@ -7,6 +7,12 @@ CloudShell Release History
 
 ## Version 2026.2
 
+### Read-Only Access to All Sandboxes in a Domain {#view-all-sandboxes}
+The new `VIEW_ALL_SANDBOXES` capability lets a user group see every sandbox in a domain, including sandboxes its members don't own and aren't permitted on, without being able to change them. It's meant for service accounts used by monitoring and reporting tools. Add the capability to a capability set, associate the set with a group, and add the group to the domain as **View Only**. Members of that group can then list sandboxes and read their details through the TestShell API (for example `GetCurrentReservations`, `GetScheduledReservations` and `GetReservationDetails`) and the Sandbox REST API, in the domain they're logged in to. Extending, ending or changing a sandbox, adding permitted users and running commands are still refused. `VIEW_ALL_SANDBOXES` is the only capability that applies to a group in a domain where the group is View Only. See [Capability Sets](../admin/cloudshell-identity-management/managing-cloudshell-permissions/capabilities/index.md#view-all-sandboxes). Available in CloudShell **2026.2.0.66** and later.
+
+### Faster Resource Deletion at Sandbox Teardown (Opt-In) {#batched-resource-deletion}
+When a sandbox with many deployed apps ends, CloudShell removes the deployed app resources from the inventory one at a time. The new Quali Server key `ResourceDeletionMode` can be set to `Batched` to delete such a group of resources in one round instead, which shortens teardown of large sandboxes. If a batched deletion fails, CloudShell falls back to deleting the resources one at a time. The default (`Legacy`) is unchanged. Independently of the key, deleting a resource now updates only the sandbox records that reference that resource, instead of scanning all of them. See [ResourceDeletionMode](../admin/setting-up-cloudshell/cloudshell-configuration-options/customer-configuration-keys-repository/general.md#resource-deletion-mode). Available in CloudShell **2026.2.0.66** and later.
+
 ### Connect All Routes in a Work Order {#work-order-connect-all}
 The work order **Routes** tab has a new **Connect All** button that connects every route that has resources selected on both ends and isn't connected yet. Select routes' check boxes to connect only those (**Connect Selected**). A route that fails to connect is skipped and reported in a summary, and the other routes are still connected. See [Work Order Management](../admin/setting-up-cloudshell/assembly-lab/work-order-management.md#connect-all-routes). Available in CloudShell **2026.2.0.48** and later.
 
@@ -62,7 +68,13 @@ Usernames are matched first, so no existing behavior changes. Because display na
 ### Security Updates
 Node.js, used by the Sandbox API Gateway and Server Proxy, was updated from 24.14.0 to 24.22.1 (Node.js October 2026 security release). Available in CloudShell **2026.2.0.34** and later.
 
+The Java runtime settings of the QuickSearch (Elasticsearch) service were hardened. Available in CloudShell **2026.2.0.66** and later.
+
 ### Bug Fixes
+- Fixed a failed `DeleteUser` removing the user from their groups. Deleting a user that owns a blueprint now fails without changing anything, and the error lists the blueprints the user owns; change their owner first. A user that is a permitted editor of a blueprint, or a blueprint's default owner, is removed from those blueprints and then deleted. If deleting a user fails for any reason, the user is left unchanged. (2026.2.0.66)
+- Fixed L1 driver commands intermittently failing with "No connection could be made because the target machine actively refused it 127.0.0.1:40xx" when the L1 driver process took more than a few seconds to start, typically on the first command after the driver had been idle. CloudShell now keeps trying to connect while the driver process is running, until the command timeout. The `L1DriverProcessStartupTime` workaround is no longer needed. (2026.2.0.66)
+- Fixed the sandbox diagram failing to open for an ended sandbox whose blueprint was deleted afterwards. (2026.2.0.66)
+- Fixed an occasional error while the sandbox diagram refreshed, when a resource was being added or removed at the same time. (2026.2.0.66)
 - Fixed the domain minimum lead time being enforced in seconds rather than minutes for reservations made through the API. A domain set to 60 now requires sandboxes to start at least 60 minutes ahead, as the Portal already showed. (2026.2.0.34)
 - Fixed `GetReservationDetails` timing out on sandboxes with many resources. Resource details are now queried more efficiently. (2026.2.0.34)
 - Fixed diagram connection lines staying attached to the old card size after changing the View Style, with `PreserveDiagramLayoutOnViewStyleChange` enabled. (2026.2.0.34)

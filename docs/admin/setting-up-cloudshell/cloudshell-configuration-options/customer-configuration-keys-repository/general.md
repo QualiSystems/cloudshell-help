@@ -603,6 +603,36 @@ Python 3 automation requires Microsoft Visual C++ Redistributable 2015 x86 and x
 	</tbody>
 </table>
 
+## Delete groups of resources in one round {#resource-deletion-mode}
+<table>
+	<tbody>
+		<tr>
+			<td>Key</td>
+			<td>`<add key="ResourceDeletionMode" value="Batched"/>`</td>
+		</tr>
+		<tr>
+			<td>Possible values</td>
+			<td>Legacy/Batched. How CloudShell deletes a group of resources from the inventory, for example the deployed app resources removed when a sandbox ends. Legacy deletes one resource at a time. Batched deletes the whole group in one round, which shortens teardown of sandboxes with many deployed apps; if a batched deletion fails, CloudShell falls back to Legacy for that group.</td>
+		</tr>
+		<tr>
+			<td>Where to add/change</td>
+			<td>`customer.config` Quali Server installation directory</td>
+		</tr>
+		<tr>
+			<td>Default value</td>
+			<td>Legacy</td>
+		</tr>
+		<tr>
+			<td>Affected CloudShell Component</td>
+			<td>Quali Server</td>
+		</tr>
+		<tr>
+			<td>Version</td>
+			<td>2026.2.0.66 and above</td>
+		</tr>
+	</tbody>
+</table>
+
 ## Enabling the automatic removal of expired approval requests
 <table>
 	<tbody>

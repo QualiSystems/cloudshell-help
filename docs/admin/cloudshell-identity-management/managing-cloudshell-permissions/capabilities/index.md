@@ -48,6 +48,18 @@ In CloudShell Portal, each capability's description is shown as a tooltip when y
 | `SET_SANDBOX_END_TIME` | Set the end time for sandboxes. |
 | `UPDATE_WORK_ORDER` | Make changes to work orders. |
 | `VIEW_WORK_ORDER` | View work orders within sandboxes. |
+| `VIEW_ALL_SANDBOXES` | View all sandboxes in the domain, including sandboxes the user does not own, without being able to change them. See [Read-only access to all sandboxes](#view-all-sandboxes). |
+
+### Read-only access to all sandboxes {#view-all-sandboxes}
+
+Use `VIEW_ALL_SANDBOXES` for a service account that monitoring or reporting tools use to read every sandbox in a domain. Available in CloudShell 2026.2.0.66 and later.
+
+1. Create a capability set that allows `VIEW_ALL_SANDBOXES`, and associate it with a user group.
+2. Add the group to the domain with **View Only** permissions, and add the service account to the group.
+
+Members of the group can then read all the sandboxes of the domain they're logged in to: through the TestShell API (`GetCurrentReservations`, `GetScheduledReservations`, `GetReservationDetails` and similar methods) and through the Sandbox REST API. They can't extend, end or change a sandbox, add permitted users, or run commands.
+
+Capability sets are normally ignored in domains where a group is View Only. `VIEW_ALL_SANDBOXES` is the exception, because it grants read access only.
 
 ## Conclusion
 
