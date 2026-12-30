@@ -17,8 +17,9 @@ Note that shells and scripts *execute* on the Python versions bundled with Cloud
 | Execution Server | Bundled Python 3 | Bundled Python 2 |
 | --- | --- | --- |
 | Windows | 3.13.15 (64-bit) | 2.7.18 |
-| Linux virtual appliance / from script | 3.9.9 | 2.7.18 |
-| Docker Execution Server image | 3.9.9 | 2.7.18 |
+| Linux virtual appliance | 3.9.9 | 2.7.18 |
+| Linux, from the Ubuntu install script | 3.13.15 | 2.7.18 |
+| Docker Execution Server image | 3.13 | 2.7.18 |
 
 Your driver code and its `requirements.txt` must stay compatible with the bundled version your CloudShell deployment runs. If your shells run on both Windows and Linux Execution Servers, they must work on both Python 3.9 and 3.13 — mind the standard-library removals in between, such as the `collections` aliases for the abstract base classes (`collections.Sequence`), which were removed in 3.10 in favor of `collections.abc`.
 
