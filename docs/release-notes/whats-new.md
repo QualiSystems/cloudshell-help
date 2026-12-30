@@ -51,8 +51,17 @@ The Python 3 interpreter bundled with CloudShell on Windows has been upgraded fr
 Driver code and its `requirements.txt` must be valid on Python 3.13. Modules and aliases removed between 3.9 and 3.13 are the most common cause of breakage — for example the `collections` aliases for the abstract base classes (`collections.Sequence`), which were removed in Python 3.10 and must be imported from `collections.abc` instead. Test your shells against Python 3.13 before upgrading.
 :::
 
-:::note Linux and Docker Execution Servers still use Python 3.9.9
-This upgrade covers the Python bundled with CloudShell on Windows. Linux Execution Servers — including the Linux virtual appliance and the Docker Execution Server image — still provide Python 3.9.9. If your shells run on both Windows and Linux Execution Servers, keep driver code compatible with both 3.9 and 3.13.
+:::note Linux and Docker Execution Servers
+The Linux install script and the Docker Execution Server image move to Python 3.13 in a later 2026.2 release. See [Python 3.13 on Linux and Docker Execution Servers](#linux-es-python-313). The Linux virtual appliance still provides Python 3.9.9, so shells that also run on it must stay compatible with both 3.9 and 3.13.
+:::
+
+### Python 3.13 on Linux and Docker Execution Servers {#linux-es-python-313}
+The Ubuntu install script and the Docker Execution Server image now provide Python 3.13 instead of 3.9, the same Python line as Windows Execution Servers. Python 2.7.18 is unchanged.
+
+The vCenter cloud provider shell supports Python 3.13 with `cloudshell-cp-vcenter` 7.1.0 and later. The shell itself doesn't need to be upgraded.
+
+:::warning Ansible in the Docker Execution Server image
+Ansible in the image was upgraded from 8.7.0 to 11.13.0 (`ansible-core` 2.18), because Ansible 8 doesn't support Python 3.13. The new version can't manage Linux machines that only have Python 2.7 or Python 3.7 and earlier, for example CentOS 7 and RHEL 8 with their default Python. Before upgrading, install Python 3.8 or later on those machines and set `ansible_python_interpreter` to it, or keep using the previous image for them. Test your playbooks, because Ansible 9 to 11 also changed some modules.
 :::
 
 ### Preserve the Diagram Arrangement When the View Style Changes
